@@ -1,2 +1,8 @@
-/curso/bin
-*.TXT
+# Ignore GitHub workflows
+.github/
+
+.vscode/settings.json
+
+# Ignore compiled COBOL files
+curso/bin/*
+!curso/bin/.keep
