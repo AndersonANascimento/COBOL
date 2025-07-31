@@ -1,65 +1,110 @@
 
-
----
 # COBOL Knowledge Showcase
 
-> Demonstração prática de domínio em COBOL, incluindo organização de projetos, compilação, uso de COPYBOOKs, módulos e automação de testes.
+> Demonstração prática e didática de domínio em COBOL, com foco em organização de projetos, padrões de codificação, uso de COPYBOOKs, modularização, automação de testes e documentação.
+
+---
 
 ## Objetivo
-Este repositório tem como foco expor boas práticas, padrões e técnicas de desenvolvimento COBOL, servindo como portfólio técnico e referência para profissionais e empresas.
+
+Este repositório serve como portfólio técnico e referência para profissionais, estudantes e empresas que desejam conhecer boas práticas, padrões e técnicas modernas de desenvolvimento COBOL.
+
+---
 
 ## Estrutura do Projeto
 
-- **src/**: Programas principais (`.CBL`, `.cob`)
-- **copybook/**: COPYBOOKs para estruturas compartilhadas (`.CPY`)
-- **bin/**: Executáveis gerados
-- **contexto/**: Documentação de padrões e formatação
+```
+curso/
+  src/        # Programas principais (.CBL, .cob)
+  copybook/   # COPYBOOKs para estruturas compartilhadas (.CPY)
+  bin/        # Executáveis gerados
+  test/       # Scripts de teste automatizado
+contexto/
+  formato_cobol_prg.md  # Guia de formatação e padrões COBOL
+README.md
+```
 
+---
 
-## Exemplos de Programas e Boas Práticas
+## Padrões e Boas Práticas
 
-- Uso de funções internas COBOL para registrar data/hora de compilação e execução:
+- **Formato COBOL**: Respeito ao limite de 72 caracteres por linha, uso correto das áreas A/B e comentários conforme o padrão tradicional. Veja detalhes em [`contexto/formato_cobol_prg.md`](contexto/formato_cobol_prg.md).
+- **COPYBOOKs**: Estruturas de dados compartilhadas para padronização e reutilização.
+- **Funções internas**: Uso de `FUNCTION WHEN-COMPILED` e `FUNCTION CURRENT-DATE` para registrar datas de compilação e execução.
+- **Exemplo de exibição de datas**:
   ```cobol
-  MOVE FUNCTION WHEN-COMPILED TO WS-COMPILED-DT
-  MOVE FUNCTION CURRENT-DATE  TO WS-EXEC-DT
   DISPLAY "Compilado: " WS-COMP-DD "/" WS-COMP-MM "/" WS-COMP-YYYY
   DISPLAY "Hora compilacao: " WS-COMP-HH ":" WS-COMP-MIN ":" WS-COMP-SS
   DISPLAY "Executado: " WS-EXEC-DD "/" WS-EXEC-MM "/" WS-EXEC-YYYY
   DISPLAY "Hora execucao: " WS-EXEC-HH ":" WS-EXEC-MIN ":" WS-EXEC-SS
   ```
-- Consulte o arquivo `src/testfunc.cob` para um exemplo completo de boas práticas de exibição e formatação.
+- **Exemplo completo**: Consulte [`curso/src/testfunc.cob`](curso/src/testfunc.cob) para um programa modelo.
 
-## Exemplos de Compilação
+---
 
-### Compilar programa principal
+## Compilação e Execução
+
+### Compilar um programa principal
+
 ```bash
-cobc -x -o bin/PGMENULS src/PGMENULS.CBL
+cobc -x -o curso/bin/NOME_PROGRAMA curso/src/NOME_PROGRAMA.CBL
 ```
 
-### Compilar módulo (DLL)
+### Compilar um módulo (DLL)
+
 ```bash
-cobc -m -o bin/PGCALC01 src/PGCALC01.CBL
+cobc -m -o curso/bin/NOME_MODULO curso/src/NOME_MODULO.CBL
 ```
 
 ### Compilar com link estático de DLL
+
 ```bash
-cobc -x -o bin/PGMENULS src/PGMENULS.CBL bin/PGCALC01.so
+cobc -x -o curso/bin/NOME_PROGRAMA curso/src/NOME_PROGRAMA.CBL curso/bin/NOME_MODULO.so
 ```
 
 ### Definir diretório de COPYBOOKs
+
 ```bash
-export COB_COPY_DIR=/mnt/c/Desenvolvimento/COBOL/curso/lib/
+export COB_COPY_DIR=$(pwd)/curso/copybook
 ```
 
-### Exemplo: compilar e executar programa com COPY e CALL
+### Executar um programa
+
 ```bash
-cobc -x -o bin/PGLEIAUT src/PGLEIAUT.CBL bin/PGCALC01.so
-clear; ./bin/PGLEIAUT
+./curso/bin/NOME_PROGRAMA
 ```
+
+---
 
 ## Testes Automatizados
-Testes são realizados via scripts Bash que simulam entradas e validam saídas dos programas. Veja exemplos em `curso/teste_teste.sh`.
 
-## Referências e Contato
-- [formato_cobol_prg.md](../contexto/formato_cobol_prg.md): Padrões de formatação COBOL
-- Dúvidas, sugestões ou oportunidades: anderson.nascimento.dev@gmail.com
+Os testes são realizados via scripts Bash que simulam entradas e validam as saídas dos programas, facilitando a verificação de comportamento esperado. Exemplo de script: [`curso/teste_teste.sh`](curso/teste_teste.sh).
+
+---
+
+## Exemplos de Programas
+
+- **COMANDSD**: Estruturas de decisão combinadas.
+- **PGLEIAUT**: Exemplo de uso de COPYBOOK e chamada de módulo.
+- **testfunc.cob**: Demonstração de boas práticas de exibição e formatação.
+- **BOOKLOUT.CPY**: COPYBOOK de exemplo para operações aritméticas.
+
+---
+
+## Referências
+
+- [Guia de Formatação COBOL](contexto/formato_cobol_prg.md)
+- [Documentação GNUCobol](https://gnucobol.sourceforge.io/)
+- [Open Mainframe Project](https://www.openmainframeproject.org/)
+
+---
+
+## Contato
+
+Dúvidas, sugestões ou oportunidades:  
+**Anderson Nascimento**  
+anderson.nascimento.dev@gmail.com
+
+---
+
+Se desejar exemplos de uso, padrões de formatação ou tiver dúvidas sobre convenções, consulte os arquivos de exemplo ou entre em contato.
